@@ -1,0 +1,219 @@
+.container {
+  width: 750px;
+  margin: auto;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  padding: 50px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  border-radius: 25px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  margin-top: 100px;
+  font-family: 'Poppins', sans-serif;
+  animation: fadeIn 0.7s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* subtle background floating shapes */
+.container::before, .container::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 6s infinite alternate ease-in-out;
+}
+.container::before {
+  width: 200px;
+  height: 200px;
+  background: #ff4e00;
+  top: -50px;
+  left: -50px;
+}
+.container::after {
+  width: 250px;
+  height: 250px;
+  background: #00ffcc;
+  bottom: -80px;
+  right: -80px;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(30px); }
+}
+
+.container hr {
+  height: 2px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.container h1 {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  background: linear-gradient(to right, #ffdd00, #ff4e00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 1px;
+  animation: popIn 0.6s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.container h2 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  animation: slideIn 0.6s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.container ul li {
+  display: flex;
+  align-items: center;
+  height: 65px;
+  padding-left: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-size: 18px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+.container ul li::before {
+  content: "▶";
+  margin-right: 12px;
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+.container ul li:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+  transform: scale(1.04);
+}
+
+/* animations for correct/wrong */
+.container .correct::after {
+  content: "✔";
+  position: absolute;
+  right: 15px;
+  font-size: 22px;
+  animation: bounce 0.4s ease;
+}
+.container .wrong::after {
+  content: "✖";
+  position: absolute;
+  right: 15px;
+  font-size: 22px;
+  animation: shake 0.3s ease;
+}
+
+@keyframes bounce {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.container .correct {
+  background-color: #4BB543 !important;
+  border: 2px solid #4BB543 !important;
+  color: white !important;
+}
+.container .wrong {
+  background-color: #FF3B3B !important;
+  border: 2px solid #FF3B3B !important;
+  color: white !important;
+}
+
+.container button {
+  width: 170px;
+  height: 52px;
+  border: none;
+  background: linear-gradient(135deg, #ff4e00, #ffdd00);
+  color: #19006C;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 14px;
+  cursor: pointer;
+  margin-top: 20px;
+  align-self: flex-end;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.container button:hover {
+  background: linear-gradient(135deg, #ffdd00, #ff4e00);
+  color: #fff;
+  transform: translateY(-3px) scale(1.05);
+}
+
+.container button::after {
+  content: "⏭";
+  font-size: 20px;
+}
+
+.container .index {
+  font-size: 18px;
+  margin: auto;
+  font-weight: 500;
+  opacity: 0.9;
+  letter-spacing: 0.5px;
+}
+
+/* progress bar */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  margin-top: -10px;
+}
+.progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4e00, #ffdd00, #00ffcc);
+  transition: width 0.5s ease;
+}
